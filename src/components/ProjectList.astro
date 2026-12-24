@@ -16,29 +16,27 @@ const columns =
 ---
 
 <ul class:list={["grid gap-x-16", columns]}>
-  {
-    projects.map((project, i) => (
-      <li
-        class="project rise border-border short:py-4 tall:py-10 tall:[--tag-size:0.9375rem] border-t py-6 lg:py-8"
-        style={`--i: ${i}`}
-      >
-        <div class="flex items-center gap-4">
-          <ProjectIcon {project} class="tall:size-16 size-12" />
-          <h2 class="font-code tall:text-2xl text-lg font-medium">
-            <a
-              href={projectUrl(project)}
-              class="card-link text-accent wrap-anywhere"
-            >
-              {project.name}
-            </a>
-          </h2>
-          <div class="ms-auto">
-            <ProjectStars repo={project.repo} />
-          </div>
+  {projects.map((project, i) => (
+    <li
+      class="project rise border-border short:py-4 tall:py-10 tall:[--tag-size:0.9375rem] border-t py-6 lg:py-8"
+      style={`--i: ${i}`}
+    >
+      <div class="flex items-center gap-4">
+        <ProjectIcon {project} class="tall:size-16 size-12" />
+        <h2 class="font-code tall:text-2xl text-lg font-medium">
+          <a
+            href={projectUrl(project)}
+            class="card-link text-accent wrap-anywhere"
+          >
+            {project.name}
+          </a>
+        </h2>
+        <div class="ms-auto">
+          <ProjectStars repo={project.repo} />
         </div>
-        <p class="tall:mt-5 tall:text-xl mt-3">{project.description}</p>
-        <ProjectMeta {project} />
-      </li>
-    ))
-  }
+      </div>
+      <p class="tall:mt-5 tall:text-xl mt-3">{project.description}</p>
+      <ProjectMeta {project} />
+    </li>
+  ))}
 </ul>

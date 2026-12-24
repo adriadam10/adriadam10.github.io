@@ -23,20 +23,18 @@ const [latest] = getSortedPosts(await getCollection("posts"));
         servers and networks running. By night I turn console games into native
         PC programs.
       </p>
-      {
-        latest && (
-          <p class="rise mt-4" style="--i: 1">
-            Latest post:{" "}
-            <a
-              href={getPostUrl(latest.id, latest.filePath, config.site.lang)}
-              lang={latest.data.lang}
-              class="text-link"
-            >
-              {latest.data.title}
-            </a>
-          </p>
-        )
-      }
+      {latest && (
+        <p class="rise mt-4" style="--i: 1">
+          Latest post:{" "}
+          <a
+            href={getPostUrl(latest.id, latest.filePath, config.site.lang)}
+            lang={latest.data.lang}
+            class="text-link"
+          >
+            {latest.data.title}
+          </a>
+        </p>
+      )}
     </div>
     <Recompiled />
   </section>

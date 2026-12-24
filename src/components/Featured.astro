@@ -12,13 +12,9 @@ import ProjectStars from "./ProjectStars.astro";
 const { downloads = 0 } = await getRepoStats(featured.repo, featured.downloads);
 ---
 
-<article
-  class="featured bg-muted short:p-5 tall:p-16 tall:[--tag-size:0.9375rem] relative grid items-center gap-x-16 gap-y-6 overflow-hidden rounded-md p-5 sm:p-8 lg:grid-cols-2 lg:p-12"
->
+<article class="featured bg-muted short:p-5 tall:p-16 tall:[--tag-size:0.9375rem] relative grid items-center gap-x-16 gap-y-6 overflow-hidden rounded-md p-5 sm:p-8 lg:grid-cols-2 lg:p-12">
   <div>
-    <h2
-      class="font-code flex items-center gap-4 text-2xl font-semibold sm:text-3xl xl:text-5xl"
-    >
+    <h2 class="font-code flex items-center gap-4 text-2xl font-semibold sm:text-3xl xl:text-5xl">
       <ProjectIcon project={featured} class="size-12 xl:size-16" />
       <a
         href={`https://github.com/${featured.repo}`}
@@ -28,9 +24,7 @@ const { downloads = 0 } = await getRepoStats(featured.repo, featured.downloads);
       </a>
     </h2>
     <p class="tall:text-xl mt-5 lg:text-lg">{featured.description}</p>
-    <p
-      class="short:mt-4 short:text-lg mt-6 flex flex-wrap gap-x-8 gap-y-2 text-xl lg:text-2xl"
-    >
+    <p class="short:mt-4 short:text-lg mt-6 flex flex-wrap gap-x-8 gap-y-2 text-xl lg:text-2xl">
       <ProjectStars repo={featured.repo} />
       <span
         class="stat stat-downloads"

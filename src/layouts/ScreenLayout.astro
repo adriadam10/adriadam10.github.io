@@ -12,9 +12,11 @@ const { title, description, class: className } = Astro.props;
 ---
 
 <Layout
-  title={title
-    ? `${title} | ${config.site.title}`
-    : `${config.site.title} · Sysadmin and computer engineer`}
+  title={
+    title
+      ? `${title} | ${config.site.title}`
+      : `${config.site.title} · Sysadmin and computer engineer`
+  }
   {description}
 >
   <Header />

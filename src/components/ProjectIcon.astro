@@ -20,25 +20,23 @@ if ("icon" in image && !Icon)
   throw new Error(`${project.name}: no icon called "${image.icon}"`);
 ---
 
-{
-  "logo" in image ? (
-    <img
-      src={getAssetPath(`logos/${image.logo}`)}
-      alt=""
-      width="48"
-      height="48"
-      class:list={["project-icon shrink-0", className]}
-    />
-  ) : (
-    Icon && (
-      <span
-        class:list={[
-          "project-icon bg-muted text-accent grid shrink-0 place-items-center rounded-lg",
-          className,
-        ]}
-      >
-        <Icon class="size-7" aria-hidden="true" />
-      </span>
-    )
+{"logo" in image ? (
+  <img
+    src={getAssetPath(`logos/${image.logo}`)}
+    alt=""
+    width="48"
+    height="48"
+    class:list={["project-icon shrink-0", className]}
+  />
+) : (
+  Icon && (
+    <span
+      class:list={[
+        "project-icon bg-muted text-accent grid shrink-0 place-items-center rounded-lg",
+        className,
+      ]}
+    >
+      <Icon class="size-7" aria-hidden="true" />
+    </span>
   )
-}
+)}

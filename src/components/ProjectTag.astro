@@ -12,5 +12,8 @@ const { tag } = Astro.props;
   href={tagUrl(tag)}
   data-tag={tag}
   style={`--tag: ${tagLook(tag).color}`}
-  ><TagIcon {tag} />{tag}<span class="sr-only"> projects</span></a
 >
+  <TagIcon {tag} />
+  {tag}
+  <span class="sr-only"> projects</span>
+</a>

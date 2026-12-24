@@ -25,9 +25,7 @@ const { project, index, class: className } = Astro.props;
     </h2>
     <ProjectStars repo={project.repo} />
   </div>
-  <p
-    class="tall:line-clamp-2 mt-2 line-clamp-2 text-sm lg:line-clamp-1 2xl:text-base"
-  >
+  <p class="tall:line-clamp-2 mt-2 line-clamp-2 text-sm lg:line-clamp-1 2xl:text-base">
     {project.description}
   </p>
   <ProjectMeta {project} class="tall:mt-3 mt-3 lg:mt-2" />

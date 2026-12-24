@@ -11,21 +11,17 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 
 <nav aria-label="Projects" class="short:mt-2 mb-6 lg:mt-8 lg:mb-5">
-  <ul
-    class="flex flex-wrap gap-x-5 gap-y-2 text-base font-medium sm:gap-x-8 sm:text-lg"
-  >
-    {
-      tabs.map(({ title, href }) => (
-        <li>
-          <a
-            {href}
-            aria-current={href === current ? "page" : undefined}
-            class="text-muted-foreground hover:text-foreground aria-[current=page]:text-accent transition-colors"
-          >
-            {title}
-          </a>
-        </li>
-      ))
-    }
+  <ul class="flex flex-wrap gap-x-5 gap-y-2 text-base font-medium sm:gap-x-8 sm:text-lg">
+    {tabs.map(({ title, href }) => (
+      <li>
+        <a
+          {href}
+          aria-current={href === current ? "page" : undefined}
+          class="text-muted-foreground hover:text-foreground aria-[current=page]:text-accent transition-colors"
+        >
+          {title}
+        </a>
+      </li>
+    ))}
   </ul>
 </nav>

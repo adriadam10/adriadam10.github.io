@@ -13,14 +13,12 @@ const lines = [
   class="recompiled play bg-muted font-code short:p-5 hidden rounded-md p-8 text-lg leading-9 whitespace-pre lg:block 2xl:text-xl 2xl:leading-10"
   aria-hidden="true"
 >
-  {
-    lines.map(([arm, c], i) => (
-      <div class="line" style={`--i: ${i}`}>
-        <span class="arm text-muted-foreground">{arm}</span>
-        <span class="c">{c}</span>
-      </div>
-    ))
-  }
+  {lines.map(([arm, c], i) => (
+    <div class="line" style={`--i: ${i}`}>
+      <span class="arm text-muted-foreground">{arm}</span>
+      <span class="c">{c}</span>
+    </div>
+  ))}
 </div>
 
 <style>

@@ -28,47 +28,49 @@ const button =
     id="filters"
     class="tall:mt-2 tall:mb-7 tall:gap-y-3 tall:[--tag-size:0.8125rem] mt-2 mb-7 flex flex-wrap gap-x-6 gap-y-3 lg:mt-0 lg:mb-4 lg:gap-y-2 lg:[--tag-size:0.75rem]"
   >
-    {
-      Object.entries(facets).map(([facet, { title, tags }]) => (
-        <div
-          role="group"
-          aria-label={title}
-          data-facet={facet}
-          class="flex flex-wrap items-center gap-1.5"
-        >
-          <span class="text-muted-foreground me-1 text-sm">{title}</span>
-          {(Object.keys(tags) as Tag[]).map(tag => (
-            <button
-              type="button"
-              class="tag"
-              data-tag={tag}
-              aria-pressed="false"
-              style={`--tag: ${tagLook(tag).color}`}
-            >
-              <TagIcon {tag} />
-              {tag}
-            </button>
-          ))}
-        </div>
-      ))
-    }
+    {Object.entries(facets).map(([facet, { title, tags }]) => (
+      <div
+        role="group"
+        aria-label={title}
+        data-facet={facet}
+        class="flex flex-wrap items-center gap-1.5"
+      >
+        <span class="text-muted-foreground me-1 text-sm">{title}</span>
+        {(Object.keys(tags) as Tag[]).map(tag => (
+          <button
+            type="button"
+            class="tag"
+            data-tag={tag}
+            aria-pressed="false"
+            style={`--tag: ${tagLook(tag).color}`}
+          >
+            <TagIcon {tag} />
+            {tag}
+          </button>
+        ))}
+      </div>
+    ))}
   </div>
 
   <ul id="projects" class="grid gap-x-14 md:grid-cols-2 2xl:grid-cols-3">
-    {projects.map((project, index) => <ProjectCard {project} {index} />)}
+    {projects.map((project, index) => (
+      <ProjectCard {project} {index} />
+    ))}
   </ul>
 
   <div class="mt-auto flex items-center gap-6 pt-3">
     <p id="count" role="status" class="text-muted-foreground"></p>
-    <button id="clear" type="button" class={button} disabled
-      >Clear filters</button
-    >
+    <button id="clear" type="button" class={button} disabled>
+      Clear filters
+    </button>
     <div class="ms-auto flex items-center gap-4 max-lg:hidden">
-      <button id="previous" type="button" class={button} disabled
-        >Previous</button
-      >
+      <button id="previous" type="button" class={button} disabled>
+        Previous
+      </button>
       <span id="page" class="text-muted-foreground"></span>
-      <button id="next" type="button" class={button} disabled>Next</button>
+      <button id="next" type="button" class={button} disabled>
+        Next
+      </button>
     </div>
   </div>
 </ScreenLayout>

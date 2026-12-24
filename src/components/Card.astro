@@ -21,9 +21,7 @@ const { title, description, ...props } = data;
       "group-hover:text-foreground transition-colors",
     ]}
   >
-    <Heading transition:name={toTransitionName(id)}>
-      {title}
-    </Heading>
+    <Heading transition:name={toTransitionName(id)}>{title}</Heading>
   </a>
   <div class="flex items-center gap-3">
     <Datetime {...props} />
