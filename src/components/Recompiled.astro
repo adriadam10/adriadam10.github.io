@@ -1,0 +1,86 @@
+---
+// AArch64 instructions turning into the C they mean, one after another. It
+// plays once on load and again on hover.
+const lines = [
+  ["ldr  w8, [x0, #16]", "w8 = load32(x0 + 16);"],
+  ["add  w8, w8, #1", "w8 = w8 + 1;"],
+  ["str  w8, [x0, #16]", "store32(x0 + 16, w8);"],
+  ["ret", "return;"],
+];
+---
+
+<div
+  class="recompiled play bg-muted font-code short:p-5 hidden rounded-md p-8 text-lg leading-9 whitespace-pre lg:block 2xl:text-xl 2xl:leading-10"
+  aria-hidden="true"
+>
+  {
+    lines.map(([arm, c], i) => (
+      <div class="line" style={`--i: ${i}`}>
+        <span class="arm text-muted-foreground">{arm}</span>
+        <span class="c">{c}</span>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .line {
+    display: grid;
+  }
+  .line > span {
+    grid-area: 1 / 1;
+  }
+  .arm {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .recompiled .arm {
+      opacity: 1;
+    }
+    .recompiled .c {
+      clip-path: inset(0 100% 0 0);
+    }
+    .recompiled.play .arm {
+      animation: wipe-out 500ms calc(700ms + var(--i) * 450ms) linear both;
+    }
+    .recompiled.play .c {
+      animation: wipe-in 500ms calc(700ms + var(--i) * 450ms) linear both;
+    }
+  }
+
+  /* Both halves share one moving edge, as if it were translating the line. */
+  @keyframes wipe-out {
+    from {
+      clip-path: inset(0 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 100%);
+    }
+  }
+  @keyframes wipe-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const code = document.querySelector<HTMLElement>(".recompiled");
+    if (!code) return;
+
+    code.addEventListener("mouseenter", () => {
+      const running = code
+        .getAnimations({ subtree: true })
+        .some(({ playState }) => playState === "running");
+      if (running) return;
+      code.classList.remove("play");
+      void code.offsetWidth; // restarts the CSS animations
+      code.classList.add("play");
+    });
+  });
+</script>

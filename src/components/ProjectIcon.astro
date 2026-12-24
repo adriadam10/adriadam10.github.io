@@ -1,0 +1,44 @@
+---
+import type { Project } from "@/data/projects";
+import { getAssetPath } from "@/utils/withBase";
+
+type Props = { project: Project; class?: string };
+
+const { project, class: className = "size-12" } = Astro.props;
+const { image } = project;
+if (!image) throw new Error(`${project.name}: no logo and no icon`);
+
+const icons = import.meta.glob<{
+  default: (_props: Record<string, unknown>) => unknown;
+}>("/src/assets/icons/projects/*.svg", { eager: true });
+
+const Icon =
+  "icon" in image
+    ? icons[`/src/assets/icons/projects/${image.icon}.svg`]?.default
+    : undefined;
+if ("icon" in image && !Icon)
+  throw new Error(`${project.name}: no icon called "${image.icon}"`);
+---
+
+{
+  "logo" in image ? (
+    <img
+      src={getAssetPath(`logos/${image.logo}`)}
+      alt=""
+      width="48"
+      height="48"
+      class:list={["project-icon shrink-0", className]}
+    />
+  ) : (
+    Icon && (
+      <span
+        class:list={[
+          "project-icon bg-muted text-accent grid shrink-0 place-items-center rounded-lg",
+          className,
+        ]}
+      >
+        <Icon class="size-7" aria-hidden="true" />
+      </span>
+    )
+  )
+}

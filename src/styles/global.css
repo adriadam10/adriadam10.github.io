@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./typography.css";
+@import "rehype-callouts/theme/obsidian";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Desktop windows with little height, so that a page still fits in one screen. */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 700px));
+
+/* And with height to spare, where few projects can be bigger. */
+@custom-variant tall (@media (min-width: 64rem) and (min-height: 850px));
+
+@layer base {
+  * {
+    @apply border-border outline-accent/75;
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-muted) transparent;
+  }
+  a,
+  button,
+  #main-content {
+    @apply outline-accent outline-offset-1 focus-visible:outline-2 focus-visible:outline-dashed;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Reading column of a post; every other page takes the whole screen. */
+@utility max-w-app {
+  @apply max-w-4xl;
+}
+
+@utility app-layout {
+  @apply mx-auto w-full px-4 sm:px-8 lg:px-16 2xl:px-24;
+}
+
+@utility post-layout {
+  @apply max-w-app mx-auto w-full px-4;
+}
+
+@utility active-nav {
+  @apply text-accent;
+}
+
+:target {
+  scroll-margin-block: 1rem;
+}
+
+/* Links are told apart by colour and weight; a tint sweeps in on hover. */
+@utility text-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(var(--muted), var(--muted)) no-repeat left / 0%
+    100%;
+  transition: background-size 250ms ease-out;
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+
+  .rise {
+    /* `--i` staggers the items of a list. */
+    animation: rise 500ms calc(100ms + var(--i, 0) * 70ms)
+      cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+.project-icon,
+.shot {
+  transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.project, .project-link):hover .project-icon {
+    transform: rotate(-6deg) scale(1.1);
+  }
+  .featured:hover .shot {
+    transform: scale(1.03);
+  }
+}
+
+/* The rule above each project fills with the accent on hover. */
+.project {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  &:hover::before,
+  &:focus-within::before {
+    transform: scaleX(1);
+  }
+}
+
+/* The link of a card covers all of it, so a click anywhere follows it. Its tags
+   stay above, with their own link. The card needs `position: relative`. */
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.tag {
+  position: relative;
+  z-index: 1;
+}
+
+/* `--tag` is the colour of each tag, from `src/data/tags.ts`. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375em;
+  font-family: var(--font-google-sans-code);
+  font-size: var(--tag-size, 0.8125rem);
+  line-height: 1.55;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 0.125rem 0.625rem;
+  border-radius: 0.25rem;
+  color: color-mix(in oklab, var(--tag) 35%, var(--foreground));
+  background: color-mix(in oklab, var(--tag) 28%, var(--background));
+  transition: background-color 150ms;
+  &:hover {
+    background: color-mix(in oklab, var(--tag) 45%, var(--background));
+  }
+  &[aria-pressed="true"] {
+    color: var(--background);
+    background: color-mix(in oklab, var(--tag) 45%, var(--foreground));
+  }
+  &:disabled {
+    opacity: 0.35;
+    background: none;
+  }
+}
+
+.tag-icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+  /* Closer to the tag's own colour than the text: it is a drawing. */
+  color: color-mix(in oklab, var(--tag) 70%, var(--foreground));
+  &.wide {
+    width: 2em;
+  }
+  [aria-pressed="true"] > & {
+    color: inherit;
+  }
+}
+
+/* Stars and downloads: the figure in the page's colour, the icon in its own. */
+.stat[hidden] {
+  display: none;
+}
+.stat {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-google-sans-code);
+  font-weight: 600;
+  white-space: nowrap;
+  & svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--stat);
+  }
+}
+.stat-stars {
+  --stat: var(--star);
+  & svg {
+    fill: currentcolor;
+  }
+}
+.stat-downloads {
+  --stat: var(--accent);
+}

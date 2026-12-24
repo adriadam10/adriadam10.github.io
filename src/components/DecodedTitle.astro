@@ -1,0 +1,51 @@
+---
+/** Heading that decodes itself from hexadecimal, left to right, once per load. */
+type Props = { text: string; class?: string };
+
+const { text, class: className } = Astro.props;
+---
+
+<h1 class={className}>
+  <span class="sr-only">{text}</span>
+  <span class="block" aria-hidden="true" data-decode={text}>{text}</span>
+</h1>
+
+<script>
+  const HEX = "0123456789abcdef";
+  const DURATION = 1100;
+
+  function decode(title: HTMLElement) {
+    const text = title.dataset.decode ?? "";
+    // The final height is held, so wider digits cannot push the page down.
+    title.style.height = `${title.offsetHeight}px`;
+    const start = performance.now();
+    let last = 0;
+
+    const frame = (now: number) => {
+      const progress = Math.min((now - start) / DURATION, 1);
+      if (progress === 1) {
+        title.textContent = text;
+        title.style.height = "";
+        return;
+      }
+      if (now - last > 45) {
+        last = now;
+        const settled = Math.floor(progress * text.length);
+        title.textContent = [...text]
+          .map((char, i) =>
+            i < settled || char === " "
+              ? char
+              : HEX[Math.floor(Math.random() * HEX.length)]
+          )
+          .join("");
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll<HTMLElement>("[data-decode]").forEach(decode);
+  });
+</script>

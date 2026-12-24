@@ -1,0 +1,18 @@
+---
+import { type Project, projectTags } from "@/data/projects";
+import ProjectTag from "./ProjectTag.astro";
+
+type Props = { project: Project; class?: string };
+
+const { project, class: className } = Astro.props;
+---
+
+<ul class:list={["short:mt-2.5 mt-4 flex flex-wrap gap-2", className]}>
+  {
+    projectTags(project).map(tag => (
+      <li>
+        <ProjectTag {tag} />
+      </li>
+    ))
+  }
+</ul>

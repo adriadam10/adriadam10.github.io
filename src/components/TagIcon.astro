@@ -1,0 +1,12 @@
+---
+import { type Tag, tagLook } from "@/data/tags";
+import { getAssetPath } from "@/utils/withBase";
+
+type Props = { tag: Tag };
+
+const { icon } = tagLook(Astro.props.tag);
+---
+
+<svg aria-hidden="true" class:list={["tag-icon", { wide: icon === "go" }]}
+  ><use href={getAssetPath(`tags.svg#${icon}`)}></use></svg
+>

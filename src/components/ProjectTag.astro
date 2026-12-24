@@ -1,0 +1,16 @@
+---
+import { type Tag, tagLook, tagUrl } from "@/data/tags";
+import TagIcon from "./TagIcon.astro";
+
+type Props = { tag: Tag };
+
+const { tag } = Astro.props;
+---
+
+<a
+  class="tag"
+  href={tagUrl(tag)}
+  data-tag={tag}
+  style={`--tag: ${tagLook(tag).color}`}
+  ><TagIcon {tag} />{tag}<span class="sr-only"> projects</span></a
+>

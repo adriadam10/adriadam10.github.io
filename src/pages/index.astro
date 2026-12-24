@@ -1,0 +1,55 @@
+---
+import { getCollection } from "astro:content";
+import ScreenLayout from "@/layouts/ScreenLayout.astro";
+import DecodedTitle from "@/components/DecodedTitle.astro";
+import ProjectStrip from "@/components/ProjectStrip.astro";
+import Recompiled from "@/components/Recompiled.astro";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import config from "@/config";
+
+const [latest] = getSortedPosts(await getCollection("posts"));
+---
+
+<ScreenLayout class="short:gap-8 gap-10 lg:gap-[7svh]">
+  <section class="grid items-center gap-x-16 lg:grid-cols-[3fr_2fr]">
+    <div>
+      <DecodedTitle
+        text="Hi, I'm Adrià"
+        class="short:text-5xl text-4xl font-semibold tracking-tight sm:text-5xl lg:text-7xl"
+      />
+      <p class="rise mt-5 max-w-[40em] text-lg lg:text-xl 2xl:text-2xl">
+        I'm a computer engineer and sysadmin from Spain. By day I keep Linux
+        servers and networks running. By night I turn console games into native
+        PC programs.
+      </p>
+      {
+        latest && (
+          <p class="rise mt-4" style="--i: 1">
+            Latest post:{" "}
+            <a
+              href={getPostUrl(latest.id, latest.filePath, config.site.lang)}
+              lang={latest.data.lang}
+              class="text-link"
+            >
+              {latest.data.title}
+            </a>
+          </p>
+        )
+      }
+    </div>
+    <Recompiled />
+  </section>
+
+  <section>
+    <h2 class="mb-5 text-xl font-semibold">Projects</h2>
+    <ProjectStrip />
+  </section>
+</ScreenLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const main = document.querySelector<HTMLElement>("#main-content");
+    if (main?.dataset.layout) sessionStorage.setItem("backUrl", "/");
+  });
+</script>

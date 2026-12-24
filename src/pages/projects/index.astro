@@ -1,0 +1,16 @@
+---
+import ScreenLayout from "@/layouts/ScreenLayout.astro";
+import Featured from "@/components/Featured.astro";
+import ProjectTabs from "@/components/ProjectTabs.astro";
+import { featured } from "@/data/projects";
+---
+
+<ScreenLayout
+  class="justify-start!"
+  title="Projects"
+  description={featured.description}
+>
+  <h1 class="sr-only">Projects</h1>
+  <ProjectTabs />
+  <Featured />
+</ScreenLayout>

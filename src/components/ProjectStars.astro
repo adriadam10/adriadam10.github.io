@@ -1,0 +1,22 @@
+---
+import IconStar from "@/assets/icons/IconStar.svg";
+import { formatCount, MIN_STARS } from "@/utils/formatCount";
+import { getRepoStats } from "@/utils/githubStats";
+
+type Props = { repo: string };
+
+const { repo } = Astro.props;
+const { stars = 0 } = await getRepoStats(repo);
+---
+
+<span class="stat stat-stars" data-stars-of={repo} hidden={stars < MIN_STARS}>
+  <IconStar aria-hidden="true" />
+  <span data-value>{formatCount(stars)}</span>
+  <span class="sr-only">stars</span>
+</span>
+
+<script>
+  import { updateStats } from "@/scripts/liveStats";
+
+  document.addEventListener("astro:page-load", updateStats);
+</script>

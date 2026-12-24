@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import { featured } from "@/data/projects";
+import IconDownload from "@/assets/icons/IconDownload.svg";
+import { formatCount } from "@/utils/formatCount";
+import { getRepoStats } from "@/utils/githubStats";
+import launcher from "@/assets/images/mkw-launcher.png";
+import ProjectIcon from "./ProjectIcon.astro";
+import ProjectMeta from "./ProjectMeta.astro";
+import ProjectStars from "./ProjectStars.astro";
+
+const { downloads = 0 } = await getRepoStats(featured.repo, featured.downloads);
+---
+
+<article
+  class="featured bg-muted short:p-5 tall:p-16 tall:[--tag-size:0.9375rem] relative grid items-center gap-x-16 gap-y-6 overflow-hidden rounded-md p-5 sm:p-8 lg:grid-cols-2 lg:p-12"
+>
+  <div>
+    <h2
+      class="font-code flex items-center gap-4 text-2xl font-semibold sm:text-3xl xl:text-5xl"
+    >
+      <ProjectIcon project={featured} class="size-12 xl:size-16" />
+      <a
+        href={`https://github.com/${featured.repo}`}
+        class="card-link text-accent"
+      >
+        {featured.name}
+      </a>
+    </h2>
+    <p class="tall:text-xl mt-5 lg:text-lg">{featured.description}</p>
+    <p
+      class="short:mt-4 short:text-lg mt-6 flex flex-wrap gap-x-8 gap-y-2 text-xl lg:text-2xl"
+    >
+      <ProjectStars repo={featured.repo} />
+      <span
+        class="stat stat-downloads"
+        data-downloads-of={featured.repo}
+        hidden={downloads === 0}
+      >
+        <IconDownload aria-hidden="true" />
+        <span data-value>{formatCount(downloads)}</span> downloads
+      </span>
+    </p>
+    <ProjectMeta project={featured} class="short:mt-3 mt-6" />
+  </div>
+  <Image
+    src={launcher}
+    alt="The launcher of mkw-recomp, with Play, Settings, Game files, Mods and Tools"
+    widths={[480, 800, 1280]}
+    sizes="(min-width: 64rem) 45vw, 90vw"
+    class="shot h-auto max-h-[60svh] w-full rounded-md object-contain"
+  />
+</article>

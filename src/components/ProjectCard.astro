@@ -1,0 +1,34 @@
+---
+/** A project in little space: name, stars, one or two lines and its tags. */
+import { type Project, projectTags, projectUrl } from "@/data/projects";
+import ProjectMeta from "./ProjectMeta.astro";
+import ProjectStars from "./ProjectStars.astro";
+
+type Props = { project: Project; index: number; class?: string };
+
+const { project, index, class: className } = Astro.props;
+---
+
+<li
+  class:list={[
+    "project rise border-border tall:pt-4 tall:pb-6 border-t pt-4 pb-6 lg:pt-3 lg:pb-4",
+    className,
+  ]}
+  style={`--i: ${index}`}
+  data-tags={JSON.stringify(projectTags(project))}
+>
+  <div class="flex min-h-7 items-center justify-between gap-4">
+    <h2 class="font-code font-medium">
+      <a href={projectUrl(project)} class="card-link text-accent wrap-anywhere">
+        {project.name}
+      </a>
+    </h2>
+    <ProjectStars repo={project.repo} />
+  </div>
+  <p
+    class="tall:line-clamp-2 mt-2 line-clamp-2 text-sm lg:line-clamp-1 2xl:text-base"
+  >
+    {project.description}
+  </p>
+  <ProjectMeta {project} class="tall:mt-3 mt-3 lg:mt-2" />
+</li>

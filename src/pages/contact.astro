@@ -1,0 +1,37 @@
+---
+import ScreenLayout from "@/layouts/ScreenLayout.astro";
+import IconGitHub from "@/assets/icons/socials/github.svg";
+import IconMail from "@/assets/icons/socials/mail.svg";
+import config from "@/config";
+
+const mail = config.socials.find(({ name }) => name === "mail")?.url ?? "";
+const row =
+  "text-accent hover:text-foreground flex items-center gap-4 text-xl font-medium transition-colors sm:text-3xl lg:text-5xl";
+const icon = "size-8 shrink-0 lg:size-12";
+---
+
+<ScreenLayout
+  class="short:pt-4 justify-start! lg:pt-8"
+  title="Contact"
+  description="How to reach me."
+>
+  <h1 class="tall:text-5xl text-3xl font-semibold">Contact</h1>
+  <ul class="mt-8 space-y-6 lg:mt-12 lg:space-y-8">
+    <li class="rise">
+      <a href={mail} class={row}>
+        <IconMail class={icon} aria-hidden="true" />
+        <span class="wrap-anywhere">{mail.replace("mailto:", "")}</span>
+      </a>
+    </li>
+    <li class="rise" style="--i: 1">
+      <a href={config.site.profile} class={row}>
+        <IconGitHub class={icon} aria-hidden="true" />
+        adriadam10
+      </a>
+    </li>
+  </ul>
+  <p class="rise mt-10 lg:text-lg" style="--i: 2">
+    For a problem with one of the projects, please open an issue in its
+    repository.
+  </p>
+</ScreenLayout>

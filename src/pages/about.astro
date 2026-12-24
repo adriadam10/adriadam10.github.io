@@ -1,0 +1,64 @@
+---
+import { getEntry, render } from "astro:content";
+import ScreenLayout from "@/layouts/ScreenLayout.astro";
+import { skills } from "@/data/skills";
+import { getAssetPath } from "@/utils/withBase";
+
+const about = await getEntry("pages", "about");
+if (!about) throw new Error("Missing `about.md` in `src/content/pages/`");
+
+const { Content } = await render(about);
+---
+
+<ScreenLayout
+  class="short:pt-4 justify-start! lg:pt-8"
+  title={about.data.title}
+  description={about.data.description}
+>
+  <h1 class="tall:mb-10 tall:text-5xl mb-6 text-3xl font-semibold">
+    {about.data.title}
+  </h1>
+  <div class="grid gap-x-20 gap-y-10 lg:grid-cols-[3fr_2fr]">
+    <div
+      class="about app-prose rise short:text-base tall:text-xl tall:leading-relaxed 2xl:tall:text-2xl max-w-none lg:text-lg"
+    >
+      <Content />
+    </div>
+    <div class="tall:space-y-12 space-y-8">
+      {
+        skills.map(({ title, items }, group) => (
+          <section>
+            <h2 class="tall:mb-6 tall:text-2xl mb-4 text-xl font-semibold">
+              {title}
+            </h2>
+            <ul class="tall:gap-y-6 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+              {items.map(({ name, icon, color }, i) => (
+                <li
+                  class="skill rise tall:text-xl flex items-center gap-3"
+                  style={`--i: ${i + group * 3}; --tag: ${color}`}
+                >
+                  <svg aria-hidden="true" class="tall:size-9 size-6 shrink-0">
+                    <use href={getAssetPath(`tags.svg#${icon}`)} />
+                  </svg>
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</ScreenLayout>
+
+<style is:global>
+  .about > :first-child {
+    margin-top: 0;
+  }
+  .about > :last-child {
+    margin-bottom: 0;
+  }
+  .skill svg {
+    color: color-mix(in oklab, var(--tag) 80%, var(--foreground));
+  }
+</style>

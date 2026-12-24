@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from "astro";
+import ScreenLayout from "@/layouts/ScreenLayout.astro";
+import ProjectList from "@/components/ProjectList.astro";
+import ProjectTabs from "@/components/ProjectTabs.astro";
+import { groups } from "@/data/projects";
+
+export const getStaticPaths = (() =>
+  groups.map(group => ({
+    params: { group: group.slug },
+    props: { group },
+  }))) satisfies GetStaticPaths;
+
+const { group } = Astro.props;
+---
+
+<ScreenLayout
+  class="justify-start!"
+  title={group.title}
+  description={group.projects.map(({ name }) => name).join(", ")}
+>
+  <h1 class="sr-only">{group.title}</h1>
+  <ProjectTabs />
+  <ProjectList projects={group.projects} />
+</ScreenLayout>
