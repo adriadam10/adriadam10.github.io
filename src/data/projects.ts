@@ -64,6 +64,17 @@ export const groups: ProjectGroup[] = [
         image: { logo: "layton-recomp.svg" },
       },
       {
+        name: "lo12-recomp",
+        repo: "adriadam10/lo12-recomp",
+        description:
+          "Mario & Sonic at the London 2012 Olympic Games (Wii) running natively on Windows and Linux, its code translated to Rust ahead of time.",
+        role: "Creator",
+        console: "Wii",
+        topic: "Game port",
+        tech: ["Rust", "Vulkan"],
+        image: { logo: "lo12-recomp.svg" },
+      },
+      {
         name: "recomp-menu",
         repo: "adriadam10/recomp-menu",
         description:
@@ -72,6 +83,37 @@ export const groups: ProjectGroup[] = [
         topic: "Game port",
         tech: ["C++", "SDL 3", "Dear ImGui"],
         image: { icon: "device-gamepad-2" },
+      },
+      {
+        name: "recomp-update",
+        repo: "adriadam10/recomp-update",
+        description:
+          "The self-update of native ports of console games: it finds a new release on GitHub, checks it and puts it in place.",
+        role: "Creator",
+        topic: "Game port",
+        tech: ["Rust"],
+        image: { icon: "refresh-dot" },
+      },
+      {
+        name: "recomp-wii",
+        repo: "adriadam10/recomp-wii",
+        description:
+          "What native ports of Wii games share: a recompiler from PowerPC to Rust, and the console's system, graphics, sound and controllers, on FaceShip's base.",
+        role: "Creator",
+        console: "Wii",
+        topic: "Game port",
+        tech: ["Rust", "Vulkan"],
+        image: { icon: "stack-2" },
+      },
+      {
+        name: "recomp-template",
+        repo: "adriadam10/recomp-template",
+        description:
+          "An empty native port of a console game to start from, with the launcher, the set-up, mods, updates, packages and CI for Linux and Windows done.",
+        role: "Creator",
+        topic: "Game port",
+        tech: ["C++", "Python", "SDL 3", "GitHub Actions"],
+        image: { icon: "template" },
       },
       {
         name: "AnyPS5",
