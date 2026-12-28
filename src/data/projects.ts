@@ -75,6 +75,56 @@ export const groups: ProjectGroup[] = [
         image: { logo: "lo12-recomp.svg" },
       },
       {
+        name: "snowbros-recomp",
+        repo: "adriadam10/snowbros-recomp",
+        description:
+          "Snow Bros. (arcade) running natively on Windows and Linux, with its picture and sound native too, compared with MAME picture by picture.",
+        role: "Creator",
+        console: "Arcade",
+        topic: "Game port",
+        tech: ["C++", "SDL 3"],
+        image: { logo: "snowbros-recomp.svg" },
+      },
+      {
+        name: "toki-recomp",
+        repo: "adriadam10/toki-recomp",
+        description:
+          "Toki (arcade) running natively on Windows and Linux, with a wide picture and more pictures a second if you want them.",
+        role: "Creator",
+        console: "Arcade",
+        topic: "Game port",
+        tech: ["C++", "SDL 3"],
+        image: { logo: "toki-recomp.svg" },
+      },
+      {
+        name: "AnyPS5",
+        repo: "boykopovar/AnyPS5",
+        description:
+          "Converts PS5 executables to run natively on Linux and Windows.",
+        role: "Maintainer",
+        console: "PS5",
+        topic: "Game port",
+        tech: ["C++"],
+        image: { icon: "cpu" },
+      },
+      {
+        name: "SavageWindRecomp",
+        repo: "Revivedx/SavageWindRecomp",
+        description:
+          "The Legend of Zelda: Breath of the Wild (Switch) as a native PC program. I work on its Vulkan performance and Linux build.",
+        role: "Contributor",
+        console: "Switch",
+        topic: "Game port",
+        tech: ["C", "Vulkan"],
+        image: { logo: "savagewind.svg" },
+      },
+    ],
+  },
+  {
+    title: "Port modules",
+    slug: "port-modules",
+    projects: [
+      {
         name: "recomp-menu",
         repo: "adriadam10/recomp-menu",
         description:
@@ -106,6 +156,17 @@ export const groups: ProjectGroup[] = [
         image: { icon: "stack-2" },
       },
       {
+        name: "recomp-arcade",
+        repo: "adriadam10/recomp-arcade",
+        description:
+          "What native ports of arcade games share: a translator from the 68000 to C++, sounds made into files, the program and its set-up, and the tests against MAME.",
+        role: "Creator",
+        console: "Arcade",
+        topic: "Game port",
+        tech: ["C++", "SDL 3"],
+        image: { icon: "arcade" },
+      },
+      {
         name: "recomp-template",
         repo: "adriadam10/recomp-template",
         description:
@@ -114,28 +175,6 @@ export const groups: ProjectGroup[] = [
         topic: "Game port",
         tech: ["C++", "Python", "SDL 3", "GitHub Actions"],
         image: { icon: "template" },
-      },
-      {
-        name: "AnyPS5",
-        repo: "boykopovar/AnyPS5",
-        description:
-          "Converts PS5 executables to run natively on Linux and Windows.",
-        role: "Maintainer",
-        console: "PS5",
-        topic: "Game port",
-        tech: ["C++"],
-        image: { icon: "cpu" },
-      },
-      {
-        name: "SavageWindRecomp",
-        repo: "Revivedx/SavageWindRecomp",
-        description:
-          "The Legend of Zelda: Breath of the Wild (Switch) as a native PC program. I work on its Vulkan performance and Linux build.",
-        role: "Contributor",
-        console: "Switch",
-        topic: "Game port",
-        tech: ["C", "Vulkan"],
-        image: { logo: "savagewind.svg" },
       },
     ],
   },

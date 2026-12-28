@@ -18,6 +18,7 @@ export const facets = {
       "3DS": { color: "#c9366b", icon: "3ds" },
       Wii: { color: "#009ac7", icon: "wii" },
       PS5: { color: "#2a62d9", icon: "playstation" },
+      Arcade: { color: "#c2851a", icon: "arcade" },
     },
   },
   topic: {

@@ -10,7 +10,7 @@ const tabs = [
 const current = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 
-<nav aria-label="Projects" class="short:mt-2 mb-6 lg:mt-8 lg:mb-5">
+<nav aria-label="Projects" class="short:mt-1 short:mb-4 mb-6 lg:mt-8 lg:mb-5">
   <ul class="flex flex-wrap gap-x-5 gap-y-2 text-base font-medium sm:gap-x-8 sm:text-lg">
     {tabs.map(({ title, href }) => (
       <li>

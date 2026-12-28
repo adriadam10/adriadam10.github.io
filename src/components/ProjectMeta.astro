@@ -7,7 +7,7 @@ type Props = { project: Project; class?: string };
 const { project, class: className } = Astro.props;
 ---
 
-<ul class:list={["short:mt-2.5 mt-4 flex flex-wrap gap-2", className]}>
+<ul class:list={["short:mt-1.5 mt-4 flex flex-wrap gap-2", className]}>
   {projectTags(project).map(tag => (
     <li>
       <ProjectTag {tag} />
