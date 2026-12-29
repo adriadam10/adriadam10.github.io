@@ -75,6 +75,17 @@ export const groups: ProjectGroup[] = [
         image: { logo: "lo12-recomp.svg" },
       },
       {
+        name: "sluggers-recomp",
+        repo: "adriadam10/sluggers-recomp",
+        description:
+          "Mario Super Sluggers (Wii) running natively on Windows and Linux, played with buttons alone on a keyboard or a gamepad.",
+        role: "Creator",
+        console: "Wii",
+        topic: "Game port",
+        tech: ["Rust", "Vulkan"],
+        image: { logo: "sluggers-recomp.svg" },
+      },
+      {
         name: "snowbros-recomp",
         repo: "adriadam10/snowbros-recomp",
         description:

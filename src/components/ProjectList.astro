@@ -8,17 +8,22 @@ type Props = { projects: Project[] };
 
 const { projects } = Astro.props;
 
-// Full rows only: four go 2 + 2 or 4, anything else in threes.
+// Full rows only: four go 2 + 2 or 4, anything else in threes. More than six, in fours: a third row does not fit in the window.
 const columns =
-  projects.length % 4 === 0
-    ? "md:grid-cols-2"
-    : "md:grid-cols-2 lg:grid-cols-3";
+  projects.length > 6
+    ? "gap-x-10 md:grid-cols-2 lg:grid-cols-4"
+    : projects.length % 4 === 0
+      ? "gap-x-16 md:grid-cols-2"
+      : "gap-x-16 md:grid-cols-2 lg:grid-cols-3";
 ---
 
-<ul class:list={["grid gap-x-16", columns]}>
+<ul class:list={["grid", columns]}>
   {projects.map((project, i) => (
     <li
-      class="project rise border-border short:py-2 tall:py-7 tall:[--tag-size:0.9375rem] border-t py-6 lg:py-5"
+      class:list={[
+        "project rise border-border short:py-2 tall:py-7 tall:[--tag-size:0.9375rem] border-t py-6 lg:py-5",
+        projects.length > 6 && "short:[--tag-size:0.6875rem]",
+      ]}
       style={`--i: ${i}`}
     >
       <div class="flex items-center gap-4">
@@ -35,7 +40,12 @@ const columns =
           <ProjectStars repo={project.repo} />
         </div>
       </div>
-      <p class="tall:mt-4 tall:text-xl short:mt-1.5 short:text-sm mt-3">
+      <p
+        class:list={[
+          "tall:mt-4 tall:text-xl short:mt-1.5 short:text-sm mt-3",
+          projects.length > 6 && "short:line-clamp-2",
+        ]}
+      >
         {project.description}
       </p>
       <ProjectMeta {project} />
